@@ -177,13 +177,15 @@ The [`BinaryTextCodec` role and `UTF8`, `ASCII`, and `Latin1` services](./text-c
 convert whole strings to and from explicitly encoded binary fields. They can
 be used with lane streams without selecting an encoding for those streams.
 
-## Binary integer codecs
+## Integer codecs
 
 The [`BinaryIntegerCodec` role](./integer-codecs.md) defines conversions
 between integers and binary fields. Its `UnsignedBinaryInteger` and
 `TwosComplementBinaryInteger` implementations use explicit lane widths.
 The separate `UnsignedLEB128` and `SignedLEB128` codecs provide self-delimiting,
 variable-length encodings and bounded lane-stream readers.
+`TernaryIntegerCodec` and `BalancedTernaryInteger` provide fixed-width balanced
+ternary conversion independently of ternary storage and wire encodings.
 
 ## Ternary field encodings
 

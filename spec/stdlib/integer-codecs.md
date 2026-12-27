@@ -1,10 +1,10 @@
 &nbsp; / &nbsp; [Clawr Standard Library](./README.md)
 
-# Binary Integer Codecs
+# Integer Codecs
 
-`BinaryIntegerCodec` is a role for explicit conversions between integers and
-binary fields. Each implementation defines its own signedness and lane
-interpretation. The declarations are in
+`BinaryIntegerCodec` and `TernaryIntegerCodec` are roles for explicit conversions
+between integers and binary or ternary fields. Each implementation defines its
+own signedness and lane interpretation. The declarations are in
 [integer-codecs.clawr](./src/integer-codecs.clawr).
 
 ## Fixed-width unsigned binary
@@ -54,7 +54,32 @@ const bits = codec.encode(-3, width: 5) // 0b11101
 const value = codec.decode(bits)        // -3
 ```
 
-Ternary integer encodings are separate work.
+## Fixed-width balanced ternary
+
+`BalancedTernaryInteger` implements `TernaryIntegerCodec`. For this numeric
+conversion only, false (`T`) means −1, ambiguous (`0`) means 0, and true (`1`)
+means +1. The first lane is the most significant digit; leading ambiguous
+lanes are numeric zeroes. This interpretation does not change the meaning of
+truth values or ternary fields elsewhere.
+
+Encoding requires a positive width `n` and a value in the inclusive range
+−(3ⁿ−1)/2 through (3ⁿ−1)/2. It returns exactly `n` lanes. Decoding accepts
+any nonempty ternary field. Invalid or unrepresentable widths, values that do
+not fit, and empty fields panic. Inputs are not mutated, results are owned,
+and no truncation, framing, alignment, or implicit padding is performed.
+Integer precision is not capped by this format, although runtime allocation
+and field-width limits apply.
+
+```clawr
+const codec: ref BalancedTernaryInteger = {BalancedTernaryInteger.new()}
+const trits = codec.encode(2, width: 3) // 0t01T
+const value = codec.decode(trits)       // 2
+```
+
+The result can be written to a ternary lane stream, or composed with
+[`InterleavedTritPairs`](./field-codecs.md) for a binary representation. The
+numeric codec itself specifies no binary wire encoding; any framing and
+padding must be provided separately.
 
 ## Unsigned LEB128
 
