@@ -99,23 +99,23 @@ extern func newMemoryTritfieldInput(_ value: tritfield) -> ref MemoryTritfieldIn
 extern func newMemoryTritfieldOutput() -> ref MemoryTritfieldOutput
 extern func openBitfieldFileInput(_ path: string) -> ref BitfieldFileInput
 extern func openBitfieldFileOutput(_ path: string) -> ref BitfieldFileOutput
-extern func readFileBits(_ input: ref BitfieldFileInput, maxLanes: integer) -> bitfield
-extern func writeFileBits(_ output: ref BitfieldFileOutput, value: bitfield)
-extern func closeBitfieldFileInput(_ input: ref BitfieldFileInput)
-extern func closeBitfieldFileOutput(_ output: ref BitfieldFileOutput)
+@helper extern func readFileBits(_ input: ref BitfieldFileInput, maxLanes: integer) -> bitfield
+@helper extern func writeFileBits(_ output: ref BitfieldFileOutput, value: bitfield)
+@helper extern func closeBitfieldFileInput(_ input: ref BitfieldFileInput)
+@helper extern func closeBitfieldFileOutput(_ output: ref BitfieldFileOutput)
 
-extern func readMemoryBits(_ input: ref MemoryBitfieldInput, maxLanes: integer) -> bitfield
-extern func readMemoryTrits(_ input: ref MemoryTritfieldInput, maxLanes: integer) -> tritfield
-extern func writeMemoryBits(_ output: ref MemoryBitfieldOutput, value: bitfield)
-extern func writeMemoryTrits(_ output: ref MemoryTritfieldOutput, value: tritfield)
-extern func closeMemoryBitfieldInput(_ input: ref MemoryBitfieldInput)
-extern func closeMemoryBitfieldOutput(_ output: ref MemoryBitfieldOutput)
-extern func closeMemoryTritfieldInput(_ input: ref MemoryTritfieldInput)
-extern func closeMemoryTritfieldOutput(_ output: ref MemoryTritfieldOutput)
-extern func memoryBitfieldResult(_ output: ref MemoryBitfieldOutput) -> bitfield
-extern func memoryTritfieldResult(_ output: ref MemoryTritfieldOutput) -> tritfield
-extern func laneStreamCheckCount(_ count: integer)
-extern func laneStreamCheckRead(_ length: integer, maxLanes: integer)
+@helper extern func readMemoryBits(_ input: ref MemoryBitfieldInput, maxLanes: integer) -> bitfield
+@helper extern func readMemoryTrits(_ input: ref MemoryTritfieldInput, maxLanes: integer) -> tritfield
+@helper extern func writeMemoryBits(_ output: ref MemoryBitfieldOutput, value: bitfield)
+@helper extern func writeMemoryTrits(_ output: ref MemoryTritfieldOutput, value: tritfield)
+@helper extern func closeMemoryBitfieldInput(_ input: ref MemoryBitfieldInput)
+@helper extern func closeMemoryBitfieldOutput(_ output: ref MemoryBitfieldOutput)
+@helper extern func closeMemoryTritfieldInput(_ input: ref MemoryTritfieldInput)
+@helper extern func closeMemoryTritfieldOutput(_ output: ref MemoryTritfieldOutput)
+@helper extern func memoryBitfieldResult(_ output: ref MemoryBitfieldOutput) -> bitfield
+@helper extern func memoryTritfieldResult(_ output: ref MemoryTritfieldOutput) -> tritfield
+@helper extern func laneStreamCheckCount(_ count: integer)
+@helper extern func laneStreamCheckRead(_ length: integer, maxLanes: integer)
 
 func readBitfieldExactly(_ input: ref BitfieldInput, count: integer) -> bitfield {
     laneStreamCheckCount(count)

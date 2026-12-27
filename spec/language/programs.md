@@ -6,7 +6,7 @@ A **source module** is one `.clawr` source file. An executable **program** consi
 
 ## Scope and Declaration Order
 
-Top-level declarations share one program scope. A source module does not currently introduce a separate namespace or visibility boundary. The implicitly available [standard library](../stdlib/sources.md) occupies a parent scope, so a program declaration can shadow a standard-library declaration.
+Top-level declarations share one program scope. A source module does not currently introduce a separate namespace or visibility boundary. The implicitly available [standard library](../stdlib/sources.md) occupies a parent scope, so a program declaration can shadow a standard-library declaration. As an interim exception, standard-library free functions marked `@helper` are not visible to programs; general package visibility is not yet implemented.
 
 - Duplicate declarations in the same scope are errors. Functions with different canonical names, including parameter labels and arity, can coexist.
 - Sources are parsed in the supplied order. Named `subset` and `type` aliases `MUST` be declared before their uses.
