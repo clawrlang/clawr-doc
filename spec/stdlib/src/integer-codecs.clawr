@@ -15,6 +15,18 @@ init:
     func new() => {}
 }
 
+service TwosComplementBinaryInteger: BinaryIntegerCodec {
+    func encode(_ value: integer, width: integer) -> bitfield {
+        return encodeTwosComplementBinaryInteger(value, width)
+    }
+
+    func decode(_ bits: bitfield) -> integer {
+        return decodeTwosComplementBinaryInteger(bits)
+    }
+init:
+    func new() => {}
+}
+
 role VariableBinaryIntegerCodec {
     func encode(_ value: integer) -> bitfield
     func decode(_ bits: bitfield) -> integer
@@ -79,6 +91,8 @@ func readSignedLEB128(_ input: ref BitfieldInput, maxOctets: integer) -> integer
 
 @helper extern func encodeUnsignedBinaryInteger(_ value: integer, _ width: integer) -> bitfield
 @helper extern func decodeUnsignedBinaryInteger(_ bits: bitfield) -> integer
+@helper extern func encodeTwosComplementBinaryInteger(_ value: integer, _ width: integer) -> bitfield
+@helper extern func decodeTwosComplementBinaryInteger(_ bits: bitfield) -> integer
 @helper extern func encodeUnsignedLEB128(_ value: integer) -> bitfield
 @helper extern func decodeUnsignedLEB128(_ bits: bitfield) -> integer
 @helper extern func unsignedLEB128LimitExceeded() -> integer

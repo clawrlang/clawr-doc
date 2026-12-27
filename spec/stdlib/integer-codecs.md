@@ -7,6 +7,8 @@ binary fields. Each implementation defines its own signedness and lane
 interpretation. The declarations are in
 [integer-codecs.clawr](./src/integer-codecs.clawr).
 
+## Fixed-width unsigned binary
+
 ```clawr
 const codec: ref UnsignedBinaryInteger = {UnsignedBinaryInteger.new()}
 const bits = codec.encode(5, width: 5) // 0b00101
@@ -30,7 +32,29 @@ For example, writing a three-lane encoding and an eight-lane encoding to a
 lane stream writes eleven consecutive lanes. Any framing, padding, or
 alignment must be specified separately.
 
-Signed fixed-width binary and ternary integer encodings are separate work.
+## Fixed-width two's complement
+
+`TwosComplementBinaryInteger` implements `BinaryIntegerCodec` for signed
+two's-complement values, independent of the host's integer representation.
+Encoding requires a positive width `n` and a value in the inclusive range
+−2ⁿ⁻¹ through 2ⁿ⁻¹−1. It returns exactly `n` lanes, most significant first.
+For example, `-3` at width 5 is `0b11101`; at width 1 the only values are
+`-1` (`0b1`) and `0` (`0b0`).
+
+Decoding accepts any nonempty binary field, using its first lane as the sign
+bit. Leading copies of that sign lane are valid. Invalid widths, values that do
+not fit, and empty fields panic. Inputs are not mutated, results are owned,
+and no truncation, octet alignment, or implicit stream padding is performed.
+Integer precision is not capped by this format, although runtime allocation
+and field-width limits apply.
+
+```clawr
+const codec: ref TwosComplementBinaryInteger = {TwosComplementBinaryInteger.new()}
+const bits = codec.encode(-3, width: 5) // 0b11101
+const value = codec.decode(bits)        // -3
+```
+
+Ternary integer encodings are separate work.
 
 ## Unsigned LEB128
 
