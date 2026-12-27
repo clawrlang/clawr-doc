@@ -6,6 +6,7 @@
     "serialization.clawr",
     "io.clawr",
     "lane-streams.clawr",
-    "text-codecs.clawr"
+    "text-codecs.clawr",
+    "integer-codecs.clawr"
   ]
 }

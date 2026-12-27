@@ -177,6 +177,12 @@ The [`BinaryTextCodec` role and `UTF8`, `ASCII`, and `Latin1` services](./text-c
 convert whole strings to and from explicitly encoded binary fields. They can
 be used with lane streams without selecting an encoding for those streams.
 
+## Binary integer codecs
+
+The [`BinaryIntegerCodec` role](./integer-codecs.md) defines conversions
+between integers and binary fields. Its `UnsignedBinaryInteger` implementation
+handles non-negative integers with an explicit lane width.
+
 ## Octet file streams
 
 The first file-stream API uses an explicit **MSB-first octet encoding** of

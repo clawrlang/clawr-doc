@@ -1,0 +1,19 @@
+role BinaryIntegerCodec {
+    func encode(_ value: integer, width: integer) -> bitfield
+    func decode(_ bits: bitfield) -> integer
+}
+
+service UnsignedBinaryInteger: BinaryIntegerCodec {
+    func encode(_ value: integer, width: integer) -> bitfield {
+        return encodeUnsignedBinaryInteger(value, width)
+    }
+
+    func decode(_ bits: bitfield) -> integer {
+        return decodeUnsignedBinaryInteger(bits)
+    }
+init:
+    func new() => {}
+}
+
+@helper extern func encodeUnsignedBinaryInteger(_ value: integer, _ width: integer) -> bitfield
+@helper extern func decodeUnsignedBinaryInteger(_ bits: bitfield) -> integer
