@@ -62,10 +62,19 @@ Memory handles cannot be constructed directly, subclassed, or copied using `copy
 
 The opaque service declarations name runtime-owned handles. Clawr extensions provide their methods and role conformances without accessing the handles' storage. The runtime-backed free functions called by those methods and the exact-read helpers are implementation machinery; applications should use the roles, factories, methods, and exact-read helpers. No complexity or buffering-size guarantee is specified for this initial in-memory implementation.
 
-## File and text adapters
+## Binary file adapters
 
-The existing [octet file API](./README.md#octet-file-streams) is unchanged and does not yet implement these roles. Its counts remain octets, and its short reads still indicate the final chunk.
+```clawr
+const input = openBitfieldFileInput("input.bin")
+const output = openBitfieldFileOutput("output.bin")
+output.write(readBitfieldExactly(input, count: 3))
+output.write(readBitfieldExactly(input, count: 5))
+input.close()
+output.close()
+```
 
-A future binary file adapter may buffer partial octets across calls: writing three lanes followed by five lanes can produce one octet. Final non-octet lengths require an explicit error, padding, or length/framing policy. Ternary files need a separately specified encoding. These decisions do not constrain in-memory lane lengths.
+`openBitfieldFileInput(_:)` and `openBitfieldFileOutput(_:)` return opaque shared services conforming to `BitfieldInput` and `BitfieldOutput`. They use the existing [octet file encoding](./README.md#octet-file-streams): eight binary lanes per octet, most significant lane first. Opening an output truncates an existing file.
 
-Text encoders/decoders, JSON parsing, file adapters, and native ternary storage adapters remain separate work; logical streams do not select them implicitly.
+Reads accept any positive representable lane count. They may return a short nonempty field before EOF and buffer unconsumed lanes. Writes buffer an incomplete octet across calls; three lanes followed by five produce one octet. Closing an output with pending lanes panics, as does releasing its final handle without completing that octet. There is no implicit padding or length framing. Earlier complete octets may already have been written; errors do not roll them back. Close the output explicitly to observe flush errors. Handles cannot be directly constructed, subclassed, or copied.
+
+The existing octet API is unchanged: its counts remain octets, and its short reads still indicate the final chunk. Text encoders/decoders, JSON parsing, ternary file encodings and adapters, and native ternary storage adapters remain separate work.

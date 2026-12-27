@@ -169,7 +169,7 @@ func print(_ value: HasStringRepresentation)
 
 ## Logical lane streams
 
-[Logical lane streams](./streams.md) define separate binary and ternary input and output roles with lane-counted reads, exact-read helpers, and in-memory endpoints. Chunk boundaries do not impose word sizes or wire encodings. These roles do not change the existing octet file API below.
+[Logical lane streams](./streams.md) define separate binary and ternary input and output roles with lane-counted reads, exact-read helpers, in-memory endpoints, and binary file adapters. Chunk boundaries do not impose word sizes. The binary file adapters use the octet encoding below; they do not change the existing octet API.
 
 ## Octet file streams
 

@@ -22,6 +22,28 @@ opaque service MemoryBitfieldInput {}
 opaque service MemoryBitfieldOutput {}
 opaque service MemoryTritfieldInput {}
 opaque service MemoryTritfieldOutput {}
+opaque service BitfieldFileInput {}
+opaque service BitfieldFileOutput {}
+
+extension BitfieldFileInput: BitfieldInput {
+    func readSome(maxLanes: integer) -> bitfield {
+        return readFileBits(self, maxLanes: maxLanes)
+    }
+
+    func close() {
+        closeBitfieldFileInput(self)
+    }
+}
+
+extension BitfieldFileOutput: BitfieldOutput {
+    func write(_ value: bitfield) {
+        writeFileBits(self, value: value)
+    }
+
+    func close() {
+        closeBitfieldFileOutput(self)
+    }
+}
 
 extension MemoryBitfieldInput: BitfieldInput {
     func readSome(maxLanes: integer) -> bitfield {
@@ -75,6 +97,12 @@ extern func newMemoryBitfieldInput(_ value: bitfield) -> ref MemoryBitfieldInput
 extern func newMemoryBitfieldOutput() -> ref MemoryBitfieldOutput
 extern func newMemoryTritfieldInput(_ value: tritfield) -> ref MemoryTritfieldInput
 extern func newMemoryTritfieldOutput() -> ref MemoryTritfieldOutput
+extern func openBitfieldFileInput(_ path: string) -> ref BitfieldFileInput
+extern func openBitfieldFileOutput(_ path: string) -> ref BitfieldFileOutput
+extern func readFileBits(_ input: ref BitfieldFileInput, maxLanes: integer) -> bitfield
+extern func writeFileBits(_ output: ref BitfieldFileOutput, value: bitfield)
+extern func closeBitfieldFileInput(_ input: ref BitfieldFileInput)
+extern func closeBitfieldFileOutput(_ output: ref BitfieldFileOutput)
 
 extern func readMemoryBits(_ input: ref MemoryBitfieldInput, maxLanes: integer) -> bitfield
 extern func readMemoryTrits(_ input: ref MemoryTritfieldInput, maxLanes: integer) -> tritfield
