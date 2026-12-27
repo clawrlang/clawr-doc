@@ -1,0 +1,19 @@
+role BinaryTextCodec {
+    func encode(_ text: string) -> bitfield
+    func decode(_ bits: bitfield) -> string
+}
+
+service UTF8: BinaryTextCodec {
+    func encode(_ text: string) -> bitfield {
+        return encodeUTF8Text(text)
+    }
+
+    func decode(_ bits: bitfield) -> string {
+        return decodeUTF8Text(bits)
+    }
+init:
+    func new() => {}
+}
+
+@helper extern func encodeUTF8Text(_ text: string) -> bitfield
+@helper extern func decodeUTF8Text(_ bits: bitfield) -> string

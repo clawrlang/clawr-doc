@@ -171,6 +171,12 @@ func print(_ value: HasStringRepresentation)
 
 [Logical lane streams](./streams.md) define separate binary and ternary input and output roles with lane-counted reads, exact-read helpers, in-memory endpoints, and binary file adapters. Chunk boundaries do not impose word sizes. The binary file adapters use the octet encoding below; they do not change the existing octet API.
 
+## Binary text codecs
+
+The [`BinaryTextCodec` role and `UTF8` service](./text-codecs.md) convert whole
+strings to and from explicitly encoded binary fields. They can be used with
+lane streams without selecting an encoding for those streams.
+
 ## Octet file streams
 
 The first file-stream API uses an explicit **MSB-first octet encoding** of

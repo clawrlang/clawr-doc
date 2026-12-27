@@ -5,6 +5,7 @@
     "truthvalue.clawr",
     "serialization.clawr",
     "io.clawr",
-    "lane-streams.clawr"
+    "lane-streams.clawr",
+    "text-codecs.clawr"
   ]
 }

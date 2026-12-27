@@ -32,6 +32,8 @@ Alternatively, call `value.serialize(into: json)` followed by `json.result()`. B
 
 `serializeJSON(value)` constructs a fresh service, serializes the value, and returns its string. It replaces the former JSON-specific protocol while retaining this convenience function's name.
 
+The [UTF-8 codec](./text-codecs.md) can explicitly encode the result as a binary field for file output; JSON serialization itself does not select a text encoding.
+
 - Data structures become JSON objects and property names become keys.
 - Strings and keys are escaped, including control characters and embedded NUL; Unicode text is preserved.
 - Integers become exact decimal number tokens without a digit cap.
