@@ -185,6 +185,11 @@ between integers and binary fields. Its `UnsignedBinaryInteger` and
 The separate `UnsignedLEB128` and `SignedLEB128` codecs provide self-delimiting,
 variable-length encodings and bounded lane-stream readers.
 
+## Ternary field encodings
+
+The [`TritfieldBinaryCodec` role and `InterleavedTritPairs` service](./field-codecs.md)
+convert ternary lanes to explicit binary pairs without implicit framing or padding.
+
 ## Octet file streams
 
 The first file-stream API uses an explicit **MSB-first octet encoding** of

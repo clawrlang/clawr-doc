@@ -7,6 +7,7 @@
     "io.clawr",
     "lane-streams.clawr",
     "text-codecs.clawr",
-    "integer-codecs.clawr"
+    "integer-codecs.clawr",
+    "field-codecs.clawr"
   ]
 }

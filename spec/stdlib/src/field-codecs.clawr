@@ -1,0 +1,19 @@
+role TritfieldBinaryCodec {
+    func encode(_ value: tritfield) -> bitfield
+    func decode(_ bits: bitfield) -> tritfield
+}
+
+service InterleavedTritPairs: TritfieldBinaryCodec {
+    func encode(_ value: tritfield) -> bitfield {
+        return encodeInterleavedTritPairs(value)
+    }
+
+    func decode(_ bits: bitfield) -> tritfield {
+        return decodeInterleavedTritPairs(bits)
+    }
+init:
+    func new() => {}
+}
+
+@helper extern func encodeInterleavedTritPairs(_ value: tritfield) -> bitfield
+@helper extern func decodeInterleavedTritPairs(_ bits: bitfield) -> tritfield
