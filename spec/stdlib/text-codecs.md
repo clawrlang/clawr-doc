@@ -18,16 +18,20 @@ const bits = codec.encode("å € 😀")
 const text = codec.decode(bits)
 ```
 
-`UTF8` is a stateless, reusable service implementing this role. Both methods
-process a complete value, return an owned value, and do not mutate their input.
-Different implementations can be passed as `ref BinaryTextCodec`.
+`UTF8`, `ASCII`, and `Latin1` are stateless, reusable services implementing
+this role. Both methods process a complete value, return an owned value, and do
+not mutate their input. Different implementations can be passed as
+`ref BinaryTextCodec`.
+
+All three codecs use eight MSB-first lanes per octet and require an
+octet-aligned binary field when decoding. Empty values and embedded U+0000 are
+preserved. Invalid input panics; there is no replacement, normalization, or
+padding.
 
 ## UTF-8
 
 `UTF8` interprets text as a sequence of Unicode scalar values and converts it
-to or from the standard UTF-8 encoding. Each encoded octet is eight `bitfield`
-lanes, most significant bit first, in text order. Empty text and an empty field
-are valid. Embedded U+0000 is preserved.
+to or from the standard UTF-8 encoding, in text order.
 
 The codec preserves scalar values exactly: it performs no Unicode normalization,
 does not add or remove a byte-order mark, and treats U+FEFF as an ordinary
@@ -42,10 +46,23 @@ silently repaired or padded. The example runtime stores string content as
 UTF-8 bytes and validates those bytes on encoding; that representation is not
 part of the codec's portable contract.
 
-The codec is whole-value, not incremental: callers must assemble all octets of
-an encoded value before decoding it. Stream chunk boundaries may occur inside a
-UTF-8 sequence. Streaming text adapters, structured errors, and ternary text
-encodings are separate work.
+## ASCII and Latin-1
+
+`ASCII` implements US-ASCII: U+0000 through U+007F map to octets `00` through
+`7F`. Encoding any other scalar or decoding an octet `80` through `FF` panics.
+
+`Latin1` implements ISO-8859-1: U+0000 through U+00FF map directly to octets
+`00` through `FF`. Encoding any other scalar panics; every octet is valid
+when decoding. In particular, octets `80` through `9F` represent C1 control
+characters, not the Windows-1252 characters at those positions.
+
+Both encoders also reject invalid text. Neither codec transliterates or
+substitutes unrepresentable characters.
+
+The codecs are whole-value, not incremental: callers must assemble all octets
+of an encoded value before decoding it. Stream chunk boundaries may occur
+inside a UTF-8 sequence. Streaming text adapters, structured errors, and
+ternary text encodings are separate work.
 
 For example, text can be written to a binary lane stream without coupling the
 stream to UTF-8:

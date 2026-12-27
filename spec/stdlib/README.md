@@ -173,9 +173,9 @@ func print(_ value: HasStringRepresentation)
 
 ## Binary text codecs
 
-The [`BinaryTextCodec` role and `UTF8` service](./text-codecs.md) convert whole
-strings to and from explicitly encoded binary fields. They can be used with
-lane streams without selecting an encoding for those streams.
+The [`BinaryTextCodec` role and `UTF8`, `ASCII`, and `Latin1` services](./text-codecs.md)
+convert whole strings to and from explicitly encoded binary fields. They can
+be used with lane streams without selecting an encoding for those streams.
 
 ## Octet file streams
 

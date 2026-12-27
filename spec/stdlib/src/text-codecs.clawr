@@ -15,5 +15,33 @@ init:
     func new() => {}
 }
 
+service ASCII: BinaryTextCodec {
+    func encode(_ text: string) -> bitfield {
+        return encodeASCIIText(text)
+    }
+
+    func decode(_ bits: bitfield) -> string {
+        return decodeASCIIText(bits)
+    }
+init:
+    func new() => {}
+}
+
+service Latin1: BinaryTextCodec {
+    func encode(_ text: string) -> bitfield {
+        return encodeLatin1Text(text)
+    }
+
+    func decode(_ bits: bitfield) -> string {
+        return decodeLatin1Text(bits)
+    }
+init:
+    func new() => {}
+}
+
 @helper extern func encodeUTF8Text(_ text: string) -> bitfield
 @helper extern func decodeUTF8Text(_ bits: bitfield) -> string
+@helper extern func encodeASCIIText(_ text: string) -> bitfield
+@helper extern func decodeASCIIText(_ bits: bitfield) -> string
+@helper extern func encodeLatin1Text(_ text: string) -> bitfield
+@helper extern func decodeLatin1Text(_ bits: bitfield) -> string
