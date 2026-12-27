@@ -15,5 +15,41 @@ init:
     func new() => {}
 }
 
+role VariableBinaryIntegerCodec {
+    func encode(_ value: integer) -> bitfield
+    func decode(_ bits: bitfield) -> integer
+}
+
+service UnsignedLEB128: VariableBinaryIntegerCodec {
+    func encode(_ value: integer) -> bitfield {
+        return encodeUnsignedLEB128(value)
+    }
+
+    func decode(_ bits: bitfield) -> integer {
+        return decodeUnsignedLEB128(bits)
+    }
+init:
+    func new() => {}
+}
+
+func readUnsignedLEB128(_ input: ref BitfieldInput, maxOctets: integer) -> integer {
+    laneStreamCheckCount(maxOctets)
+    const codec: ref UnsignedLEB128 = {UnsignedLEB128.new()}
+    mut bits: bitfield = bitfield("")
+    mut remaining = maxOctets
+    while remaining > 0 {
+        const octet = readBitfieldExactly(input, count: 8)
+        bits = fieldConcat(bits, octet)
+        if fieldLane(octet, 0) == false {
+            return codec.decode(bits)
+        }
+        remaining = remaining - 1
+    }
+    return unsignedLEB128LimitExceeded()
+}
+
 @helper extern func encodeUnsignedBinaryInteger(_ value: integer, _ width: integer) -> bitfield
 @helper extern func decodeUnsignedBinaryInteger(_ bits: bitfield) -> integer
+@helper extern func encodeUnsignedLEB128(_ value: integer) -> bitfield
+@helper extern func decodeUnsignedLEB128(_ bits: bitfield) -> integer
+@helper extern func unsignedLEB128LimitExceeded() -> integer
