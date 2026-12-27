@@ -32,20 +32,49 @@ init:
     func new() => {}
 }
 
-func readUnsignedLEB128(_ input: ref BitfieldInput, maxOctets: integer) -> integer {
+service SignedLEB128: VariableBinaryIntegerCodec {
+    func encode(_ value: integer) -> bitfield {
+        return encodeSignedLEB128(value)
+    }
+
+    func decode(_ bits: bitfield) -> integer {
+        return decodeSignedLEB128(bits)
+    }
+init:
+    func new() => {}
+}
+
+@helper func readLEB128Bits(_ input: ref BitfieldInput, maxOctets: integer) -> bitfield {
     laneStreamCheckCount(maxOctets)
-    const codec: ref UnsignedLEB128 = {UnsignedLEB128.new()}
     mut bits: bitfield = bitfield("")
     mut remaining = maxOctets
     while remaining > 0 {
         const octet = readBitfieldExactly(input, count: 8)
         bits = fieldConcat(bits, octet)
         if fieldLane(octet, 0) == false {
-            return codec.decode(bits)
+            return bits
         }
         remaining = remaining - 1
     }
-    return unsignedLEB128LimitExceeded()
+    return bits
+}
+
+func readUnsignedLEB128(_ input: ref BitfieldInput, maxOctets: integer) -> integer {
+    const bits = readLEB128Bits(input, maxOctets: maxOctets)
+    if fieldLane(bits, fieldLength(bits) - 8) == true {
+        return unsignedLEB128LimitExceeded()
+    }
+    const codec: ref UnsignedLEB128 = {UnsignedLEB128.new()}
+    return codec.decode(bits)
+}
+
+func readSignedLEB128(_ input: ref BitfieldInput, maxOctets: integer) -> integer {
+    const bits = readLEB128Bits(input, maxOctets: maxOctets)
+    if fieldLane(bits, fieldLength(bits) - 8) == true {
+        return signedLEB128LimitExceeded()
+    }
+    const codec: ref SignedLEB128 = {SignedLEB128.new()}
+    return codec.decode(bits)
 }
 
 @helper extern func encodeUnsignedBinaryInteger(_ value: integer, _ width: integer) -> bitfield
@@ -53,3 +82,6 @@ func readUnsignedLEB128(_ input: ref BitfieldInput, maxOctets: integer) -> integ
 @helper extern func encodeUnsignedLEB128(_ value: integer) -> bitfield
 @helper extern func decodeUnsignedLEB128(_ bits: bitfield) -> integer
 @helper extern func unsignedLEB128LimitExceeded() -> integer
+@helper extern func encodeSignedLEB128(_ value: integer) -> bitfield
+@helper extern func decodeSignedLEB128(_ bits: bitfield) -> integer
+@helper extern func signedLEB128LimitExceeded() -> integer

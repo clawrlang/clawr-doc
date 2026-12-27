@@ -30,7 +30,7 @@ For example, writing a three-lane encoding and an eight-lane encoding to a
 lane stream writes eleven consecutive lanes. Any framing, padding, or
 alignment must be specified separately.
 
-Signed binary and ternary integer encodings are separate work.
+Signed fixed-width binary and ternary integer encodings are separate work.
 
 ## Unsigned LEB128
 
@@ -65,4 +65,28 @@ restored. Apply an appropriate bound when reading untrusted data. Whole-value
 before decoding untrusted data. Neither operation inserts stream padding or
 requires the stream cursor itself to be octet-aligned.
 
-Signed LEB128 is separate work.
+## Signed LEB128
+
+`SignedLEB128` implements `VariableBinaryIntegerCodec` for both negative and
+non-negative integers. As with unsigned LEB128, groups of seven value bits are
+ordered least significant first and each octet's most significant bit signals
+continuation. Bit 6 of the last octet is the sign bit: decoding sign-extends
+that bit. For example, `-3` is `0x7D`, `64` is `0xC000`, and `-65` is
+`0xBF7F`. This is signed LEB128, not ZigZag encoding.
+
+The service writes minimal encodings and rejects redundant positive or negative
+sign-extension octets. Decoding also rejects empty, truncated, non-octet-aligned,
+or trailing data. As with unsigned LEB128, invalid input panics, input is not
+mutated, and returned values are owned. The integer representation is
+mathematical and does not depend on host integer layout.
+
+```clawr
+const codec: ref SignedLEB128 = {SignedLEB128.new()}
+output.write(codec.encode(-65))
+const value = readSignedLEB128(input, maxOctets: 32)
+```
+
+`readSignedLEB128` has the same positive `maxOctets` requirement, consumption
+and EOF behavior as `readUnsignedLEB128`. It stops after one encoding and does
+not add padding or require an aligned stream cursor. Bound untrusted input:
+whole-value decoding has no caller-supplied limit.

@@ -182,8 +182,8 @@ be used with lane streams without selecting an encoding for those streams.
 The [`BinaryIntegerCodec` role](./integer-codecs.md) defines conversions
 between integers and binary fields. Its `UnsignedBinaryInteger` implementation
 handles non-negative integers with an explicit lane width.
-The separate `UnsignedLEB128` codec provides self-delimiting, variable-length
-encoding and a bounded lane-stream reader.
+The separate `UnsignedLEB128` and `SignedLEB128` codecs provide self-delimiting,
+variable-length encodings and bounded lane-stream readers.
 
 ## Octet file streams
 
